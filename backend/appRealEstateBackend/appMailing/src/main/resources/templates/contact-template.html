@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Devis</title>
+</head>
+
+<body style="margin: 50px 100px;">
+    <div style="font-size: 1.25rem;font-weight: bolder;">
+        Cher Monsieur l'administrateur de biesti,
+    </div>
+    <br><br>
+    <div>
+        <div>
+            Ceci est un e-mail envoyé par " <span style="font-weight: bolder;" th:text="${useremail}"></span> ".
+        </div>
+        <div>
+            <div>
+                Nature d'e-mail : <span th:text="${mailnature}"></span>
+            </div>
+            <div>
+                Message : <span th:text="${message}"></span>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

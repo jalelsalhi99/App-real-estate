@@ -1,0 +1,64 @@
+<!-- header -->
+<app-header ngSkipHydration></app-header>
+<!-- header -->
+
+<!-- Credit Card Payment Page -->
+<div class="as-hero-wrapper hero-1 d-flex align-items-center justify-content-center" 
+     style="min-height: 80vh; background: url('assets/img/wcu/pexels-pavel-danilyuk-7937211.jpg') center/cover no-repeat;"> 
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-6">
+        <div class="card shadow-lg border-0 p-4">
+          <form class="woocommerce-form-register" (ngSubmit)="processPayment()">
+            <h2 class="text-center mb-4">Subscription</h2>
+            
+            <!-- Cardholder Name -->
+            <div class="form-group mb-3">
+              <label for="cardName">Cardholder Name</label>
+              <input type="text" class="form-control text-uppercase" id="cardName" name="cardName" 
+                     [(ngModel)]="creditCard.cardHolderName" 
+                     (input)="creditCard.cardHolderName = creditCard.cardHolderName.toUpperCase()"
+                     placeholder="JOHN DOE" required>
+            </div>
+
+            <!-- Card Number -->
+            <div class="form-group mb-3">
+            <label for="cardNumber">Card Number</label>
+            <input type="text" class="form-control" id="cardNumber" name="cardNumber"
+                    [value]="formattedCardNumber"
+                    placeholder="1234 5678 9012 3456" 
+                    maxlength="19" required
+                    (input)="formatCardNumber($event)"
+                    (keypress)="allowOnlyNumbers($event)">
+            </div>
+
+
+            <!-- Expiration Date & CVV -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="expiry">Expiration Date</label>
+                    <input type="month" class="form-control" id="expiry" name="expiry"
+                        [(ngModel)]="creditCard.expirationDate" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                <label for="cvv">CVV</label>
+                <input type="password" class="form-control" id="cvv" name="cvv"
+                        [(ngModel)]="creditCard.cvv" 
+                        placeholder="123" maxlength="3" required
+                        (keypress)="allowOnlyNumbers($event)">
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="as-btn w-100">Subscribe</button>
+            
+            <!-- Payment Message -->
+            <div *ngIf="message" class="alert alert-info mt-3 text-center">
+              {{ message }}
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

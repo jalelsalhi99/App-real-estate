@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Devis</title>
+</head>
+
+<body style="margin: 50px 100px;">
+    <div style="font-size: 1.25rem;font-weight: bolder;">
+        Cher Monsieur l'administrateur de biesti,
+    </div>
+    <br><br>
+    <div class="mailbody">
+        <div>
+            Ceci est un e-mail envoyé par " <span style="font-weight: bolder;" th:text="${useremail}"></span> " pour obtenir un devis.
+        </div>
+        <div class="information">
+            <div class="quotationnature">
+                Nature du devis : <span th:text="${quotationnature}"></span>
+            </div>
+            <div class="carinformation">
+                Informations sur la voiture :
+                <ul>
+                    <li>Marque choisie : <span th:text="${brand}"></span></li>
+                    <li>Numéro de châssis : <span th:text="${framenumber}"></span></li>
+                    <li>Kilométrage : <span th:text="${miles}"></span></li>
+                </ul>
+            </div>
+            <div class="userinformation">
+                Informations sur l'utilisateur :
+                <ul>
+                    <li>Email : <span th:text="${useremail}"></span></li>
+                    <li>Gouvernorat choisie : <span th:text="${governorate}"></span></li>
+                </ul>
+            </div>
+            <div class="quotationinformation">
+                les choix :
+                <ul>
+                    <li th:each="choice : ${choices}">
+                        <span th:text="${choice}"></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,61 @@
+
+
+<c-row>
+  <c-col xs>
+    <c-card class="mb-4">
+      <c-card-body>
+        <table
+          [hover]="true"
+          [responsive]="true"
+          [striped]="true"
+          align="middle"
+          cTable
+          class="mb-0 border"
+        >
+          <thead class="text-nowrap text-truncate">
+            <tr>
+              <th class="bg-body-tertiary">Title</th>
+              <th class="bg-body-tertiary">Surface</th>
+              <th class="bg-body-tertiary">Category</th>
+              <th class="bg-body-tertiary">Price (TND)</th>
+              <th class="bg-body-tertiary">Status</th>
+              <th class="bg-body-tertiary" style="text-align: center;">Approve</th>
+              <th class="bg-body-tertiary" style="text-align: center;">Decline</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (offer of offerList; track offer.title; let i = $index) {
+              <tr>
+                <td>
+                  <div>{{ offer.title }}</div>
+                </td>
+                <td>
+                  <div>{{ offer.surface }}</div>
+                </td>
+                <td>
+                  <div>{{ offer.category }}</div>
+                </td>
+                <td>
+                  <div>{{ offer.price}}</div>
+                </td>
+                <td>
+                  <div>{{ offer.status}}</div>
+                </td>
+                <td>
+                  <div style="text-align: center;">
+                    <button cButton color="success" (click)="approveOffer(offer)"><svg cIcon name="cilSync"></svg></button>
+                  </div>
+                </td>
+                <td>
+                  <div style="text-align: center;">
+                    <button cButton color="danger" (click)="declineOffer(offer)"><svg cIcon name="cilX"></svg></button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>

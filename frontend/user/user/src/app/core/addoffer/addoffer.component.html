@@ -1,0 +1,128 @@
+<!-- header -->
+<app-header ngSkipHydration></app-header>
+<!-- header -->
+
+<!-- Add Offer Page -->
+<div
+  class="as-hero-wrapper hero-1 d-flex align-items-center justify-content-center"
+  style="min-height: 80vh; background: url('assets/img/wcu/pexels-pavel-danilyuk-7937211.jpg') center/cover no-repeat;"
+>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-6">
+        <div class="card shadow-lg border-0 p-4">
+          <form class="woocommerce-form-register" (ngSubmit)="manageOffer()">
+            <h2 class="text-center mb-4">{{ mode }} Offer</h2>
+
+            <div class="form-group mb-3">
+              <label for="title">Title</label>
+              <input
+                type="text"
+                class="form-control"
+                id="title"
+                name="title"
+                [(ngModel)]="offer.title"
+                required
+              />
+            </div>
+
+            <div class="form-group mb-3">
+              <label for="description">Description</label>
+              <input
+                type="text"
+                class="form-control"
+                id="description"
+                name="description"
+                [(ngModel)]="offer.description"
+                required
+              />
+            </div>
+
+            <div class="form-group mb-3">
+              <label for="surface">Surface</label>
+              <input
+                type="number"
+                class="form-control"
+                id="surface"
+                name="surface"
+                [(ngModel)]="offer.surface"
+              />
+            </div>
+
+            <div class="form-group mb-3">
+              <label for="category">Category</label>
+              <select
+                class="form-control"
+                id="category"
+                name="category"
+                [(ngModel)]="offer.category"
+                required
+              >
+                <option value="" disabled selected>Select category</option>
+                <option value="HOUSE">HOUSE</option>
+                <option value="LAND">LAND</option>
+                <option value="COMMERCIAL_PROPERTY">COMMERCIAL_PROPERTY</option>
+              </select>
+            </div>
+
+            <div class="form-group mb-3">
+              <label for="price">Price</label>
+              <input
+                type="number"
+                class="form-control"
+                id="price"
+                name="price"
+                [(ngModel)]="offer.price"
+                required
+              />
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Attachments (images / PDF / DOC)</label>
+
+                <input
+                  type="file"
+                  (change)="onFilePicked($event)"
+                  multiple
+                  accept=".png,.jpg,.jpeg,.webp,.pdf,.doc,.docx"
+                  class="form-control" />
+
+                <div *ngIf="pickedFiles.length" class="mt-2" style="font-size:12px;color:#555">
+                  <div *ngFor="let f of pickedFiles">{{ f.name }}</div>
+                </div>
+
+                <button
+                  type="button"
+                  class="as-btn w-100 mt-2"
+                  (click)="uploadPickedFiles()"
+                  [disabled]="!pickedFiles.length || !offer.id || uploading">
+                  {{ uploading ? 'Uploading…' : 'Upload attachments' }}
+                </button>
+
+                <div class="mt-1" style="font-size:12px;color:#888">
+                  Note: The offer must have an ID (save first, then upload).
+                </div>
+              </div>
+
+            <div class="form-group mb-3">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                id="negotiation"
+                [(ngModel)]="offer.negotiation"
+                name="negotiation"
+              />
+              <label class="form-check-label" for="negotiation">Negotiable</label>
+            </div>
+
+            <button type="submit" class="as-btn w-100">{{ mode }} Offer</button>
+
+            <div *ngIf="message" class="alert alert-info mt-3 text-center">
+              {{ message }}
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,87 @@
+/* Card container */
+.card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+}
+
+/* Form title */
+.woocommerce-form-register h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #161921;
+}
+
+/* Labels */
+.form-group label,
+.row label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+  color: #161921;
+}
+
+/* Inputs */
+.form-control {
+  border-radius: 10px;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-control:focus {
+  border-color: #FFC000;
+  box-shadow: 0 0 6px rgba(255, 192, 0, 0.4);
+  outline: none;
+}
+
+/* Cardholder name input */
+.text-uppercase {
+  letter-spacing: 1px;
+}
+
+/* CVV input - masked style */
+#cvv {
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+}
+
+/* Submit button */
+.as-btn {
+  background-color: #FFC000;
+  color: #161921;
+  font-weight: 600;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.as-btn:hover {
+  background-color: #e6ad00;
+  transform: scale(1.02);
+}
+
+/* Payment message */
+.alert {
+  border-radius: 12px;
+  font-size: 0.95rem;
+  padding: 10px 15px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .card {
+    padding: 20px;
+  }
+  .woocommerce-form-register h2 {
+    font-size: 1.5rem;
+  }
+}

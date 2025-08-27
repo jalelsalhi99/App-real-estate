@@ -1,0 +1,144 @@
+<!--==============================
+Header Area
+==============================-->
+<header class="as-header header-layout1">
+    <div class="navbar-top">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-6 text-lg-start text-center">
+                    <div class="header-links d-lg-inline-block d-none">
+                        <ul>
+                            <li><i class="far fa-phone"></i><a href="tel:+25625921589">+(216) 71 000 088</a></li>
+                            <li>
+                                <i class="far fa-envelope"></i>
+                                <a href="">help24/7gmail.com</a>
+                            </li>
+                        </ul>
+                    </div>                   
+                </div>
+                <div class="col-lg-6 align-self-center text-lg-end text-center">
+                    <div class="header-links">
+                        <ul>
+                            <li>
+                                <button type="button" class="sideCartToggler" (click)="openSubscription()">
+                                    Subscribe
+                                </button>
+                            </li>
+                            <li>
+                                <ng-container *ngIf="!isLoggedIn()">
+                                    <i class="far fa-user"></i>
+                                    <a href="/signin">Login</a>
+                                    <i class="fa-sharp fa-solid fa-slash-forward me-1 ms-1 text-white"></i>
+                                    <a href="/register">Register</a>
+                                </ng-container>
+                                <ng-container *ngIf="isLoggedIn()">
+                                    <span class="hovered" (click)="profile()">{{transactor.firstName}}</span>
+                                    &nbsp; &nbsp;
+                                    <a href="javascript:void(0)" (click)="logout()">
+                                        <span><i class="fas fa-sign-out-alt me-1"></i></span>
+                                        <span>Logout</span>
+                                    </a>
+                                </ng-container>
+                            </li>
+                            <li>
+                                <div class="header-social">
+                                    <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="https://www.twitter.com/"><i class="fab fa-twitter"></i></a>
+                                    <a href="https://www.linkedin.com/"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="https://www.vimeo.com/"><i class="fab fa-vimeo-v"></i></a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>     
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="sticky-wrapper">
+        <!-- Main Menu Area -->
+        <div class="menu-area">
+            <div class="logo-bg-shape"></div>
+            <div class="container-fluid">
+                <div class="row align-items-center justify-content-between">
+                    <div class="col-auto">
+                        <div class="header-logo">
+                            <a href="index.html"><img class="logo-size" src="assets/img/reallogo.png" alt="Dealaro"></a>
+                        </div>
+                    </div>
+                    <div class="col-auto me-xl-auto">
+                        <div class="menu-area">
+                            <nav class="main-menu d-none d-lg-inline-block">
+                                <ul>
+                                    <li>
+                                        <a href="/">HOME</a>
+                                        <!-- <ul class="sub-menu">
+                                            <li><a href="index.html">Home Automotive Repair</a></li>
+                                            <li><a href="home-car-dealer.html">Home Car Dealer</a></li>
+                                            <li><a href="home-logistic.html">Home Logistic Dealer</a></li>
+                                        </ul> -->
+                                    </li>
+
+                                    <li>
+                                        <a href="/about">ABOUT</a>
+                                    </li>
+
+                                    <li>
+                                        <a href="/carlisting">REAL ESTATES</a>
+                                       <!--  <ul class="sub-menu">
+                                            <li><a href="service.html">Service Page</a></li>
+                                            <li><a href="service-details.html">Service Details</a></li>
+                                        </ul> -->
+                                    </li>
+                                    
+                                    <!-- <li class="menu-item-has-children">
+                                        <a href="#">BLOG</a>
+                                        <ul class="sub-menu">
+                                            <li><a href="blog.html">Blog Page</a></li>
+                                            <li><a href="blog-details.html">Blog Details</a></li>
+                                        </ul>
+                                    </li> -->
+
+                                    <!-- <li class="menu-item-has-children">
+                                        <a href="#">PAGES</a>
+                                        <ul class="sub-menu">
+                                            <li><a href="about.html">About Us</a></li>
+                                            <li><a href="team.html">Team Page</a></li>
+                                            <li><a href="team-details.html">Team Details</a></li>
+                                            <li><a href="project-details.html">Project Details</a></li>
+                                            <li><a href="shop.html">Shop</a></li>
+                                            <li><a href="shop-details.html">Shop Details</a></li>
+                                            <li><a href="cart.html">Cart Page</a></li>
+                                            <li><a href="checkout.html">Checkout</a></li>
+                                            <li><a href="wishlist.html">Wishlist</a></li>
+                                            <li><a href="testimonial.html">Testimonial</a></li>
+                                            <li><a href="error.html">Error Page</a></li>
+                                        </ul>
+                                    </li> -->
+                                    <li>
+                                        <a href="/contact">CONTACT</a>
+                                    </li>
+                                </ul>
+                            </nav>
+                            <button type="button" class="as-menu-toggle d-inline-block d-lg-none"><i class="far fa-bars"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-auto d-none d-lg-block">
+                        <div class="header-button">
+                            <button type="button" class="icon-btn bg-none searchBoxToggler" (click)="goToConversationList()">
+                                <i class="fa-regular fa-comments"></i>
+                                <span class="badge">{{conversationsSize}}</span>
+                            </button>
+
+                            <button type="button" class="icon-btn bg-none sideCartToggler" (click)="openCart()">
+                                <i class="fa-light fa-list-check"></i>
+                                <span class="badge">{{offerSize}}</span>
+                            </button>
+
+                            <a [routerLink]="['/addOffer']" [state]="undefined" class="as-btn d-none d-xl-block">Add Offer</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+</header>

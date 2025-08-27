@@ -1,0 +1,135 @@
+.logo-size {
+    width: 200px;
+    height: auto;
+}
+
+/* Logo */
+.logo-size {
+  width: 200px;
+  height: auto;
+}
+
+/* Card container with glass effect */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  padding: 35px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* Page title */
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #161921;
+  margin-bottom: 25px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* Labels */
+.form-group label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+  color: #444;
+  transition: color 0.2s ease;
+}
+
+/* Inputs */
+.form-control {
+  border-radius: 12px;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  transition: all 0.25s ease-in-out;
+  background-color: #fafafa;
+}
+
+.form-control:focus {
+  border-color: #FFC000;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(255, 192, 0, 0.35);
+  outline: none;
+}
+
+/* Password styling */
+input[type="password"] {
+  letter-spacing: 2px;
+}
+
+/* Submit button */
+.as-btn {
+  background: linear-gradient(135deg, #FFC000, #ff9f00);
+  color: #161921;
+  font-weight: 600;
+  border: none;
+  padding: 14px;
+  border-radius: 14px;
+  transition: all 0.3s ease;
+  width: 100%;
+  box-shadow: 0 5px 15px rgba(255, 192, 0, 0.4);
+}
+
+.as-btn:hover {
+  background: linear-gradient(135deg, #e6ad00, #cc7a00);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(255, 192, 0, 0.5);
+}
+
+/* Register link */
+.text-center span {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.text-center a {
+  color: #FFC000;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.text-center a:hover {
+  color: #cc7a00;
+}
+
+/* Alert message */
+.alert {
+  border-radius: 12px;
+  font-size: 0.95rem;
+  padding: 12px 16px;
+  margin-top: 18px;
+  text-align: center;
+  background: rgba(255, 192, 0, 0.1);
+  border-left: 4px solid #FFC000;
+  color: #333;
+}
+
+/* Responsive design */
+@media (max-width: 992px) {
+  .card {
+    padding: 25px;
+  }
+  h2 {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .card {
+    padding: 20px 15px;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+  .form-control {
+    padding: 10px 12px;
+  }
+}

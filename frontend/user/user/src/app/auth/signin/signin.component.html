@@ -1,0 +1,103 @@
+<!-- Header Section -->
+<header class="as-header header-layout1">
+    <div class="navbar-top">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-6 text-lg-start text-center">
+                    <div class="header-links d-lg-inline-block d-none">
+                        <ul>
+                            <li><i class="far fa-phone"></i><a href="tel:+25625921589">+(216) 71 000 088</a></li>
+                            <li>
+                                <i class="far fa-envelope"></i>
+                                <a href="">help24/7gmail.com</a>
+                            </li>
+                        </ul>
+                    </div>                   
+                </div>
+                <div class="col-lg-6 align-self-center text-lg-end text-center">
+                    <div class="header-links">
+                        <ul>
+                            <li>
+                                <i class="far fa-user"></i>
+                                <a href="/signin">Login</a>
+                                <i class="fa-sharp fa-solid fa-slash-forward me-1 ms-1 text-white"></i><a href="/register">Register</a>
+                            </li>
+                            <li>
+                                <div class="header-social">
+                                    <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="https://www.twitter.com/"><i class="fab fa-twitter"></i></a>
+                                    <a href="https://www.linkedin.com/"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="https://www.vimeo.com/"><i class="fab fa-vimeo-v"></i></a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>    
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="sticky-wrapper">
+        <!-- Main Menu Area -->
+        <div class="menu-area">
+            <div class="logo-bg-shape"></div>
+            <div class="container-fluid">
+                <div class="row align-items-center justify-content-between">
+                    <div class="col-auto">
+                        <div class="header-logo">
+                            <a href="index.html"><img class="logo-size" src="assets/img/reallogo.png" alt="Dealaro"></a>
+                        </div>
+                    </div>
+                    <div class="col-auto me-xl-auto">
+                        <div class="menu-area">
+                            <nav class="main-menu d-none d-lg-inline-block">
+                                <ul>
+                                    <li>
+                                        <a href="#">HOME</a>
+                                    </li>
+                                    <li>
+                                        <a href="/about">ABOUT</a>
+                                    </li>
+                                    <li>
+                                        <a href="/carlisting">REAL ESTATES</a>
+                                    </li>
+                                    <li>
+                                        <a href="/contact">CONTACT</a>
+                                    </li>
+                                </ul>
+                            </nav>
+                            <button type="button" class="as-menu-toggle d-inline-block d-lg-none"><i class="far fa-bars"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+</header>
+
+<div class="as-hero-wrapper hero-1 d-flex align-items-center justify-content-center" 
+style="min-height: 80vh; background: url('assets/img/wcu/pexels-pavel-danilyuk-7937211.jpg') center/cover no-repeat;"> 
+ <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-6">
+        <div class="card shadow-lg border-0 p-4" style="background: rgba(255,255,255,0.95); border-radius: 1rem;">
+          <form (ngSubmit)="signin()" autocomplete="off">
+            <h2 class="text-center mb-4">Sign In</h2>
+            <div class="form-group mb-3">
+              <label for="email">Email address</label>
+              <input type="email" class="form-control" id="email" name="email" [(ngModel)]="email" required>
+            </div>
+            <div class="form-group mb-3">
+              <label for="password">Password</label>
+              <input type="password" class="form-control" id="password" name="password" [(ngModel)]="password" required>
+            </div>
+            <button type="submit" class="as-btn w-100">Sign In</button>
+            <div class="text-center mt-3">
+              <span>Don't have an account? <a href="/register">Register</a></span>
+            </div>
+            <div *ngIf="message" class="alert alert-info mt-3 text-center">{{ message }}</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

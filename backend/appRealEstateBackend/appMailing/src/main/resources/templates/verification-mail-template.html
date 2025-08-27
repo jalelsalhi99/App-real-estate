@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Email template</title>
+</head>
+
+<body>
+<h3> Dear <span th:text="${username}"></span> </h3>,
+
+<p>Thank you for registering at Biesti store. Before we can activate your account one last step must be taken to complete your registration.
+    Please note - you must complete this last step to become a registered member.
+    You will only need to visit this URL once to activate your account. To complete your registration, please visit this URL:
+    <span style="font-weight:bold">
+        <a th:href="${verificationLink}">Verify your account</a>
+    </span>
+
+</p>
+<p>Once the verification code is correct your account will be fully created and you can access to all the standard transactor features!</p>
+
+<div>Your verification code is: <span style="font-weight: bold" th:text="${verificationCode}"></span></div>
+
+<div>
+    All the best
+</div>
+
+</body>
+
+</html>
